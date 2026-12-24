@@ -8,6 +8,8 @@ Source unique des modèles Google Tag Manager génériques utilisés par les ext
 
 Importer le JSON en mode Fusion dans GTM, puis remplacer `G-XXXXXXXXXX` dans `CFG - GA4 Measurement ID`. Valider la CMP et Consent Mode v2 séparément avant publication.
 
+Le guide complet, de l'import à la publication : [docs/MISE-EN-PLACE-GTM.md](docs/MISE-EN-PLACE-GTM.md).
+
 ## Documentation partagée
 
 Ce dépôt est aussi la source unique des documents communs aux extensions WordPress et PrestaShop :
