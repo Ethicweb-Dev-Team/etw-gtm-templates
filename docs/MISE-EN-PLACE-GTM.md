@@ -2,7 +2,7 @@
 
 Ce guide part d'un conteneur GTM existant et va jusqu'à la publication. Il vaut pour WordPress, WooCommerce et PrestaShop.
 
-Ne publiez rien avant l'étape 7.
+Ne publiez rien avant l'étape 8.
 
 ## 1. Importer le modèle
 
@@ -75,7 +75,33 @@ L'état par défaut doit être défini avant toute balise de mesure, puis mis à
 
 Un conteneur déjà chargé reste dans la page après un retrait. La mise à jour des signaux est donc indispensable.
 
-## 6. Tester
+## 6. Rendre les détails visibles dans GA4
+
+GA4 enregistre les événements reçus, mais ses rapports n'affichent pas tous leurs paramètres. Certains demandent une **dimension personnalisée**.
+
+| Paramètres du modèle | Dans les rapports GA4 |
+|---|---|
+| `form_id`, `form_name` | Dimension personnalisée à créer |
+| `lead_type`, `cta_id`, `cta_name`, `cta_location` | Dimension personnalisée à créer : ces noms sont propres au modèle ETW |
+| `search_term` | Dimension existante « Terme de recherche » |
+| `currency` | Dimension existante « Devise » |
+| `file_name`, `file_extension`, `link_url`, `link_text`, `link_domain` | Dimensions existantes, à contrôler (voir ci-dessous) |
+
+Pour les fichiers et les liens, Google décrit le remplissage de ces dimensions par les mesures améliorées. Si l'événement vient du modèle et que la mesure améliorée est désactivée, vérifier dans un rapport que la dimension se remplit.
+
+Pour créer une dimension, avec le rôle Éditeur au minimum :
+
+1. Dans GA4, ouvrir **Administration > Affichage des données > Définitions personnalisées**.
+2. Cliquer sur **Créer des dimensions personnalisées**.
+3. Choisir la portée **Événement**.
+4. Dans **Paramètre d'événement**, saisir le nom exact, par exemple `form_id`. Il ne se modifie plus ensuite, la portée non plus.
+5. Enregistrer.
+
+- Créer ces dimensions dès la mise en place. Selon une source tierce, elles ne s'appliquent pas aux données déjà reçues.
+- Les valeurs arrivent dans les rapports après 24 à 48 heures. Sans attendre, cliquer sur un événement dans DebugView affiche ses paramètres.
+- Une propriété standard est limitée à 50 dimensions de portée événement. Ne créer que celles des événements réellement envoyés par le site.
+
+## 7. Tester
 
 Dans GTM, cliquer sur **Prévisualiser** et saisir l'adresse du site. Dans GA4, ouvrir **Administration > DebugView**.
 
@@ -92,7 +118,7 @@ Les deux premiers points valent pour une CMP en mode basique. En mode avancé, G
 
 Si DebugView reste vide, vérifier d'abord que les cookies de mesure ont été acceptés : sans cet accord, les événements n'y apparaissent pas.
 
-## 7. Publier
+## 8. Publier
 
 1. Dans GTM, cliquer sur **Envoyer**, puis choisir de publier et créer une version.
 2. Relire les modifications de l'espace de travail.
@@ -111,7 +137,12 @@ Pages Google consultées le 24 décembre 2026. Les libellés peuvent changer dan
 - [Consentement dans GTM](https://support.google.com/tagmanager/answer/10718549?hl=fr)
 - [Consent Mode](https://developers.google.com/tag-platform/security/guides/consent)
 - [Aperçu GTM](https://support.google.com/tagmanager/answer/6107056?hl=fr)
+- [Dimensions personnalisées : création](https://support.google.com/analytics/answer/14239696?hl=fr)
+- [Dimensions personnalisées : limites](https://support.google.com/analytics/answer/14240153?hl=fr)
+- [Dimensions existantes](https://support.google.com/analytics/answer/9143382?hl=fr)
 - [DebugView](https://support.google.com/analytics/answer/7201382?hl=fr)
 - [Publication](https://support.google.com/tagmanager/answer/6107163?hl=fr)
 
 Le double comptage de l'étape 3 est déduit des noms d'événements identiques. Ces pages n'en parlent pas : le vérifier dans DebugView.
+
+L'absence d'effet rétroactif des dimensions personnalisées (étape 6) vient d'une source tierce, [Analytics Mania](https://www.analyticsmania.com/post/not-set-in-google-analytics/). Aucune page Google consultée ne le confirme.
